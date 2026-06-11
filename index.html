@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oorakart | Online Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2ecc71, #1abc9c);
+            --dark-bg: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            background-color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1030;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem;
+        }
+
+        /* Minimal Sidebar (Offcanvas Customization) */
+        .offcanvas {
+            border-left: 1px solid #e2e8f0;
+            background-color: #ffffff;
+            width: 280px !important;
+        }
+
+        .offcanvas-header {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sidebar-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .offcanvas-body .nav-link {
+            font-weight: 500;
+            color: #475569;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .offcanvas-body .nav-link:hover, .offcanvas-body .nav-link.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        /* Menu Toggle Button */
+        .menu-toggle-btn {
+            border: none;
+            background: transparent;
+            font-size: 1.4rem;
+            color: #475569;
+            padding: 5px 10px;
+            transition: color 0.2s;
+        }
+
+        .menu-toggle-btn:hover {
+            color: #2ecc71;
+        }
+
+        /* Main Content Grid */
+        main {
+            margin-top: 20px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .product-img-container {
+            position: relative;
+            overflow: hidden;
+            padding-top: 100%; 
+            background: #f1f5f9;
+        }
+
+        .product-img-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        /* Add Button transition */
+        .add-btn {
+            transition: all 0.2s ease;
+        }
+
+        /* Floating Cart Button for Mobile */
+        .cart-badge-floating {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1020;
+            background: var(--primary-gradient);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+            border: none;
+        }
+
+        /* Premium Dark Footer */
+        .premium-footer {
+            background: #0f172a; 
+            color: #94a3b8;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .footer-links a:hover {
+            color: #2ecc71;
+            transform: translateX(5px);
+        }
+
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-gradient);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+
+        /* Hide scrollbar for Chrome/Safari/Edge */
+#scrollContainer::-webkit-scrollbar { 
+  display: none; 
+}
+
+.category-item {
+  min-width: 100px;
+  text-align: center;
+  margin: 0 15px;
+  cursor: pointer;
+}
+
+/* Shadow button with left-to-right fill preparation */
+.circle-bg {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  border: 1px solid #ddd;
+  
+  /* Modern Shadow effect */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  
+  /* Left-to-right fill setup using gradient */
+  background: linear-gradient(to right, #1ead55 50%, #f0f0f0 50%);
+  background-size: 200% 100%;
+  background-position: right bottom;
+  transition: background-position 0.4s ease, transform 0.2s ease;
+}
+
+/* Hover effect: Fills dark from left to right */
+.category-item:hover .circle-bg {
+  background-position: left bottom;
+  transform: translateY(-2px); /* Slight lift on hover */
+}
+
+/* Optional: change text color when hovering */
+.category-item:hover p {
+  color: #333;
+  font-weight: bold;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="fa-solid fa-shop me-2"></i>oorakart</a>
+            
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <button class="btn btn-outline-dark d-none d-md-flex align-items-center me-2" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="fas fa-shopping-cart me-2"></i> Cart 
+                    <span class="badge bg-danger ms-2" id="cart-count-nav">0</span>
+                </button>
+                
+                <button class="menu-toggle-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+  <div class="position-relative">
+    <div class="d-flex overflow-auto" id="scrollContainer" style="scroll-behavior: smooth;">
+      <div class="category-item">
+
+        <div class="circle-bg"></div>
+        <p><a href="">Men</a></p>
+      </div>
+
+      <div class="category-item">
+        <div class="circle-bg"></div>
+        <p><a href="">Women</a></p>
+      </div>
+
+      <div class="category-item">
+        <div class="circle-bg"></div>
+        <p><a href="">Kids</a></p>
+      </div>
+
+      <div class="category-item">
+        <div class="circle-bg"></div>
+        <p><a href="">Fragrance</a></p>
+      </div>
+
+      <div class="category-item">
+        <div class="circle-bg"></div>
+        <p><a href="">Mobile</a></p>
+      </div>
+
+      <div class="category-item">
+        <div class="circle-bg"></div>
+        <p><a href="">Books</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="container-fluid px-4">
+        <main>
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3 g-md-4" id="product-container">
+                </div>
+        </main>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold" id="sidebarOffcanvasLabel">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="sidebar-title">Categories</div>
+            <nav class="nav flex-column">
+                <a href="#" class="nav-link active" onclick="filterCategory('all', this)">All Products <i class="fas fa-chevron-right small opacity-50"></i></a>
+                <a href="#" class="nav-link" onclick="filterCategory('men', this)">Men <i class="fas fa-chevron-right small opacity-50"></i></a>
+                <a href="#" class="nav-link" onclick="filterCategory('women', this)">Women <i class="fas fa-chevron-right small opacity-50"></i></a>
+                <a href="#" class="nav-link" onclick="filterCategory('kids', this)">Kids <i class="fas fa-chevron-right small opacity-50"></i></a>
+                <a href="#" class="nav-link" onclick="filterCategory('accessories', this)">Accessories <i class="fas fa-chevron-right small opacity-50"></i></a>
+            </nav>
+        </div>
+    </div>
+
+    <button class="cart-badge-floating d-md-none" data-bs-toggle="modal" data-bs-target="#cartModal">
+        <i class="fas fa-shopping-cart fa-lg"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count-float">0</span>
+    </button>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius: 15px;">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-shopping-cart me-2"></i>Your Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items-wrapper"></div>
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                        <h4>Total:</h4>
+                        <h4 class="text-success" id="cart-total-price">₹0.00</h4>
+                    </div>
+                </div>
+                <div class="modal-footer flex-column">
+                    <button type="button" class="btn btn-success w-100 py-2 fs-5" style="border-radius: 8px;" onclick="checkoutWhatsApp()">
+                        <i class="fab fa-whatsapp me-2"></i>Buy Now via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="premium-footer pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <span class="footer-brand">oorakart</span>
+                    <p>
+                        Experience shopping redefined. <br> Premium products, instant WhatsApp <br> ordering, and lightning-fast delivery.
+                    </p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 footer-links">
+                    <h6 class="text-white fw-bold mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" onclick="document.querySelector('[data-bs-target=\'#sidebarOffcanvas\']').click(); filterCategory('men', this)">Men's Collection</a></li>
+                        <li><a href="#" onclick="document.querySelector('[data-bs-target=\'#sidebarOffcanvas\']').click(); filterCategory('women', this)">Women's Fashion</a></li>
+                        <li><a href="#" onclick="document.querySelector('[data-bs-target=\'#sidebarOffcanvas\']').click(); filterCategory('kids', this)">Kids Wear</a></li>
+                        <li><a href="#" onclick="document.querySelector('[data-bs-target=\'#sidebarOffcanvas\']').click(); filterCategory('accessories', this)">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="text-white fw-bold mb-3">Get In Touch</h6>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-2"><i class="fas fa-envelope me-2 text-success"></i> support@oorakart.com</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-success"></i> Kerala, India</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom text-center text-muted small">
+                <p class="mb-0">&copy;<span class="text-white fw-semibold">2026 oorakart All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Set your real WhatsApp number here (Include country code, without +)
+        const WHATSAPP_NUMBER = "919249037974"; 
+
+        const products = [
+            { id: 1, name: "Men's Slim Fit Shirt", price: 1299, category: "men", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&auto=format&fit=crop&q=60" },
+            { id: 2, name: "Classic Denim Jacket", price: 2499, category: "men", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&auto=format&fit=crop&q=60" },
+            { id: 3, name: "Women's Summer Dress", price: 1899, category: "women", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&auto=format&fit=crop&q=60" },
+            { id: 4, name: "Casual Cotton Kurti", price: 999, category: "women", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=60" },
+            { id: 5, name: "Kids Cotton Romper", price: 699, category: "kids", img: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=500&auto=format&fit=crop&q=60" },
+            { id: 6, name: "Leather Minimalist Watch", price: 3499, category: "accessories", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60" },
+            { id: 7, name: "Classic Aviator Sunglasses", price: 1499, category: "accessories", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&auto=format&fit=crop&q=60" },
+            { id: 8, name: "Men's Athletic Sneakers", price: 2999, category: "men", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60" },
+            { id: 9, name: "Men's Casual T-Shirt", price: 599, category: "men", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&auto=format&fit=crop&q=60" },
+            { id: 10, name: "Men's Formal Trousers", price: 1499, category: "men", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&auto=format&fit=crop&q=60" },
+            { id: 11, name: "Men's Leather Wallet", price: 799, category: "accessories", img: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&auto=format&fit=crop&q=60" },
+            { id: 12, name: "Men's Sports Shorts", price: 499, category: "men", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500&auto=format&fit=crop&q=60" },
+            { id: 13, name: "Women's Handbag", price: 1999, category: "accessories", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&auto=format&fit=crop&q=60" },
+            { id: 14, name: "Women's Jeans", price: 1699, category: "women", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&auto=format&fit=crop&q=60" },
+            { id: 15, name: "Women's High Heels", price: 2499, category: "women", img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&auto=format&fit=crop&q=60" },
+            { id: 16, name: "Women's Silver Necklace", price: 1299, category: "accessories", img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&auto=format&fit=crop&q=60" },
+            { id: 17, name: "Kids Printed Frock", price: 899, category: "kids", img: "https://images.unsplash.com/photo-1621454523226-c4c125d88698?w=500&auto=format&fit=crop&q=60" },
+            { id: 18, name: "Kids T-Shirt & Shorts Set", price: 799, category: "kids", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=500&auto=format&fit=crop&q=60" },
+            { id: 19, name: "Kids School Backpack", price: 1199, category: "kids", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=60" },
+            { id: 20, name: "Kids Winter Hoodie", price: 999, category: "kids", img: "https://images.unsplash.com/photo-1611605698333-94eaefe20bc2?w=500&auto=format&fit=crop&q=60" },
+            { id: 21, name: "Unisex Baseball Cap", price: 399, category: "accessories", img: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500&auto=format&fit=crop&q=60" },
+            { id: 22, name: "Stainless Steel Water Bottle", price: 699, category: "accessories", img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&auto=format&fit=crop&q=60" },
+            { id: 23, name: "Men's Leather Belt", price: 599, category: "accessories", img: "https://images.unsplash.com/photo-1624222247344-550fb8ef5521?w=500&auto=format&fit=crop&q=60" },
+            { id: 24, name: "Women's Sunglasses", price: 1399, category: "accessories", img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&auto=format&fit=crop&q=60" },
+            { id: 25, name: "Wireless Earbuds", price: 2999, category: "accessories", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&auto=format&fit=crop&q=60" },
+            { id: 3, name: "Women's Summer Dress", price: 1899, category: "women", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&auto=format&fit=crop&q=60" }
+        ];
+
+        let cart = [];
+
+        function displayProducts(filteredList) {
+            const container = document.getElementById('product-container');
+            container.innerHTML = '';
+
+            if(filteredList.length === 0) {
+                container.innerHTML = `<div class="w-100 text-center py-5 text-muted"><h5>No products found.</h5></div>`;
+                return;
+            }
+
+            filteredList.forEach(product => {
+                let sizeSelectorHTML = '';
+                
+                // Determine default selected size visually
+                const defaultSize = ['men', 'women', 'kids'].includes(product.category) ? 'M' : 'Standard';
+
+                if (['men', 'women', 'kids'].includes(product.category)) {
+                    // Added onchange to update the button dynamically based on size selected
+                    sizeSelectorHTML = `
+                        <select class="form-select form-select-sm mb-2" id="size-${product.id}" onchange="updateButtonState(${product.id})" style="font-size: 0.8rem; border-color: #e2e8f0;">
+                            <option value="S">Size: S</option>
+                            <option value="M" selected>Size: M</option>
+                            <option value="L">Size: L</option>
+                            <option value="XL">Size: XL</option>
+                            <option value="XXL">Size: XXL</option>
+                            <option value="XXXL">Size: XXXL</option>
+                        </select>
+                    `;
+                } else {
+                    sizeSelectorHTML = `<input type="hidden" id="size-${product.id}" value="Standard">`;
+                }
+
+                // Check initial button state on render
+                const inCart = cart.some(item => item.id === product.id && item.size === defaultSize);
+                const btnClass = inCart ? 'btn-dark' : 'btn-success';
+                const btnText = inCart ? '<i class="fas fa-check me-1"></i>Added' : '<i class="fas fa-plus me-1"></i>Add';
+
+                container.innerHTML += `
+                    <div class="col">
+                        <div class="product-card h-100 d-flex flex-column">
+                            <div class="product-img-container">
+                                <img src="${product.img}" alt="${product.name}" loading="lazy">
+                            </div>
+                            <div class="p-2 p-md-3 d-flex flex-column flex-grow-1 justify-content-between">
+                                <div>
+                                    <h6 class="text-dark text-truncate mb-1" style="font-size:0.9rem;">${product.name}</h6>
+                                    <p class="text-muted small text-capitalize mb-2" style="font-size:0.75rem;"><i class="fa-solid fa-tag me-1"></i>${product.category}</p>
+                                </div>
+                                
+                                <div class="mt-auto">
+                                    ${sizeSelectorHTML}
+                                    <div class="d-flex align-items-center justify-content-between mt-1">
+                                        <span class="fw-bold text-dark" style="font-size:1rem;">₹${product.price}</span>
+                                        <button id="btn-${product.id}" class="btn btn-sm ${btnClass} add-btn px-2 py-1" style="font-size:0.8rem; min-width: 65px;" onclick="toggleCart(${product.id})">
+                                            ${btnText}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterCategory(category, element) {
+            if(element) {
+                document.querySelectorAll('.offcanvas-body .nav-link').forEach(link => link.classList.remove('active'));
+                element.classList.add('active');
+            }
+
+            if (category === 'all') {
+                displayProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                displayProducts(filtered);
+            }
+
+            const sidebarElement = document.getElementById('sidebarOffcanvas');
+            const bgOffcanvas = bootstrap.Offcanvas.getInstance(sidebarElement);
+            if(bgOffcanvas) {
+                bgOffcanvas.hide();
+            }
+        }
+
+        // Toggles the cart state for the specific item & selected size
+        function toggleCart(productId) {
+            const sizeElement = document.getElementById(`size-${productId}`);
+            const selectedSize = sizeElement ? sizeElement.value : 'Standard';
+
+            const itemIndex = cart.findIndex(item => item.id === productId && item.size === selectedSize);
+            
+            if (itemIndex > -1) {
+                // If already in cart, remove it
+                cart.splice(itemIndex, 1);
+            } else {
+                // If not in cart, add it
+                const product = products.find(p => p.id === productId);
+                cart.push({ ...product, size: selectedSize, quantity: 1 });
+            }
+            updateCartUI();
+        }
+
+        // Updates the visual state of a single product's button based on current size dropdown
+        function updateButtonState(productId) {
+            const sizeElement = document.getElementById(`size-${productId}`);
+            const selectedSize = sizeElement ? sizeElement.value : 'Standard';
+            
+            const btnElement = document.getElementById(`btn-${productId}`);
+            if (!btnElement) return;
+
+            const inCart = cart.some(item => item.id === productId && item.size === selectedSize);
+            
+            if (inCart) {
+                btnElement.innerHTML = '<i class="fas fa-check me-1"></i>Added';
+                btnElement.classList.remove('btn-success');
+                btnElement.classList.add('btn-dark');
+            } else {
+                btnElement.innerHTML = '<i class="fas fa-plus me-1"></i>Add';
+                btnElement.classList.remove('btn-dark');
+                btnElement.classList.add('btn-success');
+            }
+        }
+
+        function changeQuantity(productId, size, delta) {
+            const itemIndex = cart.findIndex(item => item.id === productId && item.size === size);
+            if (itemIndex > -1) {
+                cart[itemIndex].quantity += delta;
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId, size) {
+            const itemIndex = cart.findIndex(item => item.id === productId && item.size === size);
+            if (itemIndex > -1) {
+                cart.splice(itemIndex, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count-nav').innerText = totalCount;
+            document.getElementById('cart-count-float').innerText = totalCount;
+
+            const cartWrapper = document.getElementById('cart-items-wrapper');
+            cartWrapper.innerHTML = '';
+
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                cartWrapper.innerHTML = `<p class="text-center text-muted my-4">Your cart is empty.</p>`;
+            } else {
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    totalPrice += itemTotal;
+                    
+                    const sizeBadge = item.size !== 'Standard' 
+                        ? `<span class="badge bg-secondary ms-1" style="font-size:0.7rem;">Size: ${item.size}</span>` 
+                        : '';
+
+                    cartWrapper.innerHTML += `
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom">
+                            <div class="d-flex align-items-center" style="max-width: 45%;">
+                                <img src="${item.img}" style="width: 45px; height: 45px; object-fit: cover; border-radius: 6px;" class="me-2">
+                                <div class="text-truncate">
+                                    <h6 class="mb-0 text-truncate" style="font-size:0.9rem;">${item.name} ${sizeBadge}</h6>
+                                    <small class="text-muted">₹${item.price}</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-sm btn-outline-secondary px-2 py-0" onclick="changeQuantity(${item.id}, '${item.size}', -1)">-</button>
+                                <span class="mx-2 fw-bold">${item.quantity}</span>
+                                <button class="btn btn-sm btn-outline-secondary px-2 py-0" onclick="changeQuantity(${item.id}, '${item.size}', 1)">+</button>
+                                <span class="ms-2 fw-bold text-dark" style="min-width: 60px; text-align: right; font-size:0.9rem;">₹${itemTotal}</span>
+                                <button class="btn btn-sm btn-outline-danger ms-3 px-2 py-1" onclick="removeFromCart(${item.id}, '${item.size}')" title="Remove Item">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('cart-total-price').innerText = '₹' + totalPrice;
+
+            // Sync all buttons on the screen with the new cart state
+            products.forEach(p => {
+                if (document.getElementById(`btn-${p.id}`)) {
+                    updateButtonState(p.id);
+                }
+            });
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            let message = `*New Order From Oorakart*\n`;
+            message += `--------------------------------\n`;
+            
+            cart.forEach((item, index) => {
+                const sizeText = item.size !== 'Standard' ? `(Size: ${item.size})` : '';
+                message += `${index + 1}. *${item.name}* ${sizeText}\n   Qty: ${item.quantity} x ₹${item.price} = ₹${item.price * item.quantity}\n`;
+            });
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `--------------------------------\n`;
+            message += `*Grand Total: ₹${total}*\n\n`;
+            message += `Please confirm my order!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.onload = () => {
+            displayProducts(products);
+        };
+
+        // JavaScript scroll functions are kept here, but note that 
+// the arrow buttons trigger them were removed per your request.
+const container = document.getElementById('scrollContainer');
+
+function scrollLeftDir() {
+  container.scrollBy({ left: -200, behavior: 'smooth' });
+}
+
+function scrollRightDir() {
+  container.scrollBy({ left: 200, behavior: 'smooth' });
+}
+    </script>
+</body>
+</html>
